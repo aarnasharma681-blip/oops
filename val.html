@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        font-family: "Comic Sans MS", cursive;
+        overflow: hidden;
+    }
+
+    /* Center card */
+    .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff0f5;
+        padding: 40px 50px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        width: 460px;
+        color: #ff4d6d;
+        z-index: 2;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    #yayText {
+        display: none;
+        font-size: 26px;
+        color: #ff1f4d;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        font-family: inherit;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ffd1dc;
+        color: #ff4d6d;
+        position: absolute;
+        left: 280px;
+        top: 260px;
+    }
+
+    /* 🎀 bows */
+    .bow {
+        width: 32px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .bow::before,
+    .bow::after {
+        content: "";
+        position: absolute;
+        width: 32px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+        top: 0;
+    }
+
+    .bow::before { left: -22px; }
+    .bow::after { right: -22px; }
+
+    .bow1 { top: -10px; left: 80px; }
+    .bow2 { top: -10px; right: 80px; }
+
+    /* BIG background images */
+    .bg-images img {
+        position: absolute;
+        width: 340px; /* 🔥 BIGGER */
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+        opacity: 0;
+        animation: fadeIn 1.5s ease forwards;
+    }
+
+    .img1 { top: 30px; left: 30px; }
+    .img2 { top: 30px; right: 30px; }
+    .img3 { bottom: 30px; left: 60px; }
+    .img4 { bottom: 30px; right: 60px; }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background images -->
+<div class="bg-images" id="bgImages" style="display:none;">
+    <img src="pic1.jpeg" class="img1">
+    <img src="pic2.jpeg" class="img2">
+    <img src="pic3.jpeg" class="img3">
+    <img src="pic4.jpeg" class="img4">
+</div>
+
+<!-- Main card -->
+<div class="card" id="card">
+    <div class="bow bow1"></div>
+    <div class="bow bow2"></div>
+
+    <h1 id="questionText">Will you be my valentine sanjit? </h1>
+    <h1 id="yayText">YAYYYY <br>good as you should</h1>
+
+    <button id="yesBtn">YES </button>
+    <button id="noBtn">NO </button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+    const yesBtn = document.getElementById("yesBtn");
+    const bgImages = document.getElementById("bgImages");
+    const questionText = document.getElementById("questionText");
+    const yayText = document.getElementById("yayText");
+
+    // NO button runs away
+    noBtn.addEventListener("mouseenter", () => {
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const x = Math.random() * (cardRect.width - btnRect.width);
+        const y = Math.random() * (cardRect.height - btnRect.height);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        questionText.style.display = "none";
+        yayText.style.display = "block";
+        bgImages.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
